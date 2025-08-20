@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Explorer - Interactive Travel Dashboard</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav">
+        <div class="logo">
+          <i class="fas fa-globe-americas"></i>
+          World Explorer
+        </div>
+        <button class="theme-toggle">
+          <i class="fas fa-moon" id="theme-icon"></i>
+          <span class="theme-text" id="theme-text">Dark Mode</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="globe"></div>
+        <h1>Explore the World</h1>
+        <p>
+          Discover amazing countries, learn fascinating facts, and explore our
+          beautiful planet
+        </p>
+        <div class="search-container">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search for a country..."
+            id="searchInput"
+            autocomplete="off"
+          />
+          <button class="search-btn" id="searchBtn">
+            <i class="fas fa-search"></i>
+          </button>
+          <div class="search-suggestions" id="searchSuggestions"></div>
+        </div>
+        <button class="random-country-btn" id="randombtn">
+          🎲 Random Country
+        </button>
+      </div>
+    </section>
+
+    <!-- Country Card Template -->
+    <template id="country-card-template">
+      <div class="country-card">
+        <button class="favorite-btn" id="fvtBtn">
+          <i class="fas fa-heart"></i>
+        </button>
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="" alt="" class="flag-img" />
+            <h3 class="country-name"></h3>
+            <p>Click to explore more!</p>
+          </div>
+          <div class="card-back">
+            <div class="country-details">
+              <div class="detail-item">
+                <i class="fas fa-city detail-icon"></i>
+                <span class="capital-info"
+                  ><strong>Capital:</strong> <span class="capital-value"></span
+                ></span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-users detail-icon"></i>
+                <span class="population-info"
+                  ><strong>Population:</strong>
+                  <span class="population-value"></span
+                ></span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-coins detail-icon"></i>
+                <span class="currency-info"
+                  ><strong>Currency:</strong>
+                  <span class="currency-value"></span
+                ></span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-language detail-icon"></i>
+                <span class="languages-info"
+                  ><strong>Languages:</strong>
+                  <span class="languages-value"></span
+                ></span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-globe detail-icon"></i>
+                <span class="region-info"
+                  ><strong>Region:</strong> <span class="region-value"></span
+                ></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Loading Skeleton Template -->
+    <template id="skeleton-template">
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-flag"></div>
+        <div class="skeleton skeleton-text title"></div>
+        <div class="skeleton skeleton-text subtitle"></div>
+      </div>
+    </template>
+
+    <main class="main-content">
+      <section class="section" id="searchSection" style="display: none">
+        <h2 class="section-title">Search Results</h2>
+        <div class="country-grid" id="searchResults"></div>
+      </section>
+
+      <!-- Favorites -->
+      <section class="section" id="favoritesSection">
+        <h2 class="section-title">
+          <i class="fas fa-heart"></i> Your Favorites
+        </h2>
+        <div class="favorites-grid" id="favoritesGrid">
+          <div class="empty-state">
+            <i class="fas fa-heart-broken"></i>
+            <p>
+              No favorites yet! Search for countries and add them to your
+              favorites.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Map Section -->
+      <section class="section">
+        <h2 class="section-title"><i class="fas fa-map"></i> Quick Explore</h2>
+        <div class="map-container">
+          <p class="map-text">
+            🌍 Use the search feature above to explore countries from around the
+            world!
+          </p>
+          <div class="quick-countries">
+            <button
+              class="quick-country-btn"
+              onclick="searchSpecificCountry('japan')"
+            >
+              🇯🇵 Japan
+            </button>
+            <button
+              class="quick-country-btn"
+              onclick="searchSpecificCountry('brazil')"
+            >
+              🇧🇷 Brazil
+            </button>
+            <button
+              class="quick-country-btn"
+              onclick="searchSpecificCountry('france')"
+            >
+              🇫🇷 France
+            </button>
+            <button
+              class="quick-country-btn"
+              onclick="searchSpecificCountry('australia')"
+            >
+              🇦🇺 Australia
+            </button>
+            <button
+              class="quick-country-btn"
+              onclick="searchSpecificCountry('canada')"
+            >
+              🇨🇦 Canada
+            </button>
+            <button
+              class="quick-country-btn"
+              onclick="searchSpecificCountry('germany')"
+            >
+              🇩🇪 Germany
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fun Facts -->
+      <section class="section">
+        <h2 class="section-title">
+          <i class="fas fa-lightbulb"></i> Amazing World Facts
+        </h2>
+        <div class="facts-container">
+          <div class="fact-card">
+            <div class="fact-icon">🏔️</div>
+            <p class="fact-text">
+              Mount Everest grows about 4mm every year due to geological forces!
+            </p>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🏖️</div>
+            <p class="fact-text">
+              Australia is wider than the moon! The moon sits at 3400km in
+              diameter, while Australia is almost 4000km wide.
+            </p>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🌊</div>
+            <p class="fact-text">
+              The Pacific Ocean is larger than all land masses on Earth
+              combined!
+            </p>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🦘</div>
+            <p class="fact-text">
+              Kangaroos can't walk backwards due to their powerful tail and hind
+              legs!
+            </p>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🌋</div>
+            <p class="fact-text">
+              Iceland has more than 200 volcanoes and about 600 hot springs!
+            </p>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🏜️</div>
+            <p class="fact-text">
+              Antarctica is technically a desert - it's the largest desert in
+              the world!
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
+</html>
